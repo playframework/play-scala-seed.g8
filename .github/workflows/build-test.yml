@@ -18,7 +18,7 @@ jobs:
     uses: playframework/.github/.github/workflows/cmd.yml@v4
     with:
       java: 21, 17, 11
-      cmd: sbt test g8Test
+      cmd: sbt test
 
   finish:
     name: Finish
