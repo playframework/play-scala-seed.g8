@@ -6,6 +6,9 @@ import mill.*
 import mill.playlib.*
 import mill.scalalib.*
 
+// Mill has no Play dev mode (no hot reload): `mill run` starts the app in production
+// mode, which needs an application secret, e.g.
+//   APPLICATION_SECRET="$(head -c 32 /dev/urandom | base64)" mill run
 object `package` extends PlayModule {
 
   def scalaVersion = "2.13.18"
