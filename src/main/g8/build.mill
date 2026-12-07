@@ -12,7 +12,7 @@ import mill.scalalib.*
 object `package` extends PlayModule {
 
   def scalaVersion = "2.13.18"
-  def playVersion = "2.9.11"
+  def playVersion = "2.9.12"
   override def twirlVersion = "1.6.10"
 
   override def mvnDeps = super.mvnDeps() ++ Seq(
