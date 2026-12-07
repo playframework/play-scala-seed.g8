@@ -1,14 +1,27 @@
-//| mvnDeps: ["com.lihaoyi::mill-contrib-playlib:\$MILL_VERSION"]
+//| mill-version: 1.4.1
+//| mvnDeps: ["com.lihaoyi::mill-contrib-playlib:$MILL_VERSION"]
 package build
 
 import mill.*
 import mill.playlib.*
+import mill.scalalib.*
 
+// Mill has no Play dev mode (no hot reload): `mill run` starts the app in production
+// mode, which needs an application secret, e.g.
+//   APPLICATION_SECRET="$(head -c 32 /dev/urandom | base64)" mill run
 object `package` extends PlayModule {
 
-  override def scalaVersion = Task { "2.13.18" }
-  override def playVersion = Task { "3.0.11" }
-  override def twirlVersion = Task { "2.0.9" }
+  def scalaVersion = "2.13.18"
+  def playVersion = "3.0.11"
+  override def twirlVersion = "2.0.9"
 
-  object test extends PlayTests
+  override def mvnDeps = super.mvnDeps() ++ Seq(
+    mvn"org.playframework::play-filters-helpers:${playVersion()}"
+  )
+
+  object test extends PlayTests {
+    override def mvnDeps = Seq(
+      mvn"org.scalatestplus.play::scalatestplus-play:7.0.2"
+    )
+  }
 }
