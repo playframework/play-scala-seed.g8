@@ -1,2 +1,2 @@
-addSbtPlugin("com.typesafe.play" % "sbt-plugin" % "2.9.11")
+addSbtPlugin("com.typesafe.play" % "sbt-plugin" % "2.9.12")
 addSbtPlugin("org.foundweekends.giter8" % "sbt-giter8-scaffold" % "0.18.0")
