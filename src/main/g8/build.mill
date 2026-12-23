@@ -1,4 +1,4 @@
-//| mill-version: 1.4.1
+//| mill-version: 1.4.2
 //| mvnDeps: ["com.lihaoyi::mill-contrib-playlib:$MILL_VERSION"]
 package build
 
